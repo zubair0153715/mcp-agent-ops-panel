@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Ops Panel — MCP Tool Server runs</title>
+<style>
+:root{--ink:#14213d;--muted:#5b6b82;--line:#dbe3ee;--bg:#f4f7fb;--card:#fff;--ok:#0e7c4a;--bad:#c0392b;--accent:#1d5fd1}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}.sub{color:var(--muted);margin:0 0 6px;font-size:14px}
+.badge{display:inline-block;background:#e8f0fe;color:var(--accent);border:1px solid #c6d9f8;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;margin:2px 4px 2px 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat .n{font-size:26px;font-weight:800}.stat .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.stat.bad .n{color:var(--bad)}.stat.ok .n{color:var(--ok)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.bar select,.bar input{padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:14px;background:#fff;color:var(--ink)}
+.bar input{flex:1;min-width:160px}
+button{padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:14px;font-weight:600}
+button.on{background:var(--bad);color:#fff;border-color:var(--bad)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;font-size:13px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eef3fa;color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.04em}
+tr.run{cursor:pointer}tr.run:hover{background:#f7faff}
+.pill{font-weight:700;font-size:11px;padding:2px 8px;border-radius:999px}
+.pill.success{background:#e2f4ea;color:var(--ok)}.pill.failed{background:#fbe7e4;color:var(--bad)}
+.tool{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#eef3fa;border-radius:6px;padding:1px 6px;margin-right:4px;white-space:nowrap}
+.detail{display:none;background:#fbfdff}.detail.open{display:table-row}
+.detail pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#0f1c30;color:#d7e6ff;border-radius:8px;padding:10px;margin:6px 0}
+.err{color:var(--bad);font-size:12px}
+.note{color:var(--muted);font-size:13px;margin-top:16px;line-height:1.55}
+a{color:var(--accent)} .count{color:var(--muted);font-size:13px;margin-left:auto}
+@media(max-width:640px){th:nth-child(1),td:nth-child(1){display:none}}
+</style></head><body><div class="wrap">
+<h1>Agent Ops Panel</h1>
+<p class="sub">Every run of my MCP tool server, logged: tool calls, measured latency, cost, success or failure with the reason.</p>
+<span class="badge">MCP Python SDK (FastMCP) · stdio JSON-RPC</span>
+<span class="badge">Synthetic / educational data only</span>
+<span class="badge">No real patient or lead data</span>
+
+<div class="stats" id="stats"></div>
+
+<div class="bar">
+  <select id="fStatus"><option value="">All runs</option><option value="success">Success only</option><option value="failed">Failed only</option></select>
+  <select id="fTool"><option value="">All tools</option></select>
+  <input id="fSearch" type="search" placeholder="Search scenario, tool, or failure reason...">
+  <button id="failBtn" type="button">Failure view</button>
+  <span class="count" id="count"></span>
+</div>
+
+<table><thead><tr><th>Run</th><th>Scenario</th><th>Tools called</th><th>Latency</th><th>Cost</th><th>Status</th></tr></thead>
+<tbody id="rows"><tr><td colspan="6">Loading runs.json...</td></tr></tbody></table>
+
+<p class="note" id="meta"></p>
+<p class="note"><b>How this was made:</b> <code>scripts/generate_runs.py</code> starts the real MCP server
+(<code>server/server.py</code>) and calls its tools through the official MCP client over stdio.
+Latency is measured around every call. 12 runs use deliberately bad input (unknown drug, past date,
+negative budget, unknown tool...) so failures shown here are the server's real error responses, not mock data.
+Tools run locally, so measured tool cost is $0; the per-run LLM figure is a stated estimate, not a bill.
+<br>Built by Zubair Ali — 2nd-year Pharm-D, SMBBMU Larkana · AI Automation Specialist.
+Code: <a href="https://github.com/zubair0153715/mcp-agent-ops-panel">github.com/zubair0153715/mcp-agent-ops-panel</a></p>
+</div>
+<script>
+let DATA=null, failOnly=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("runs.json").then(r=>r.json()).then(d=>{DATA=d;init()}).catch(e=>{
+  $("rows").innerHTML='<tr><td colspan="6">Could not load runs.json — serve this folder over HTTP (GitHub Pages does).</td></tr>'});
+function init(){
+  const s=DATA.meta.summary;
+  $("stats").innerHTML=[
+    [s.runs,"runs logged",""],[s.tool_calls,"tool calls",""],
+    [s.failed_runs+" ("+s.failure_rate_pct+"%)","failed runs","bad"],
+    [s.avg_tool_latency_ms+" ms","avg tool latency","ok"],
+    [s.max_tool_latency_ms+" ms","max tool latency",""],
+    ["$"+s.total_cost_usd.toFixed(2),"measured tool cost","ok"],
+    ["$"+s.est_llm_cost_total_usd,"est. LLM cost, all runs",""]
+  ].map(([n,l,c])=>`<div class="stat ${c}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+  const tools=[...new Set(DATA.runs.flatMap(r=>r.tool_calls.map(c=>c.tool)))].sort();
+  $("fTool").innerHTML='<option value="">All tools</option>'+tools.map(t=>`<option>${esc(t)}</option>`).join("");
+  $("meta").textContent="Generated "+DATA.meta.generated_at+" · "+DATA.meta.server+" · "+DATA.meta.cost_note;
+  ["fStatus","fTool"].forEach(id=>$(id).addEventListener("change",render));
+  $("fSearch").addEventListener("input",render);
+  $("failBtn").addEventListener("click",()=>{failOnly=!failOnly;$("failBtn").classList.toggle("on",failOnly);render()});
+  render();
+}
+function render(){
+  const st=failOnly?"failed":$("fStatus").value, tool=$("fTool").value, q=$("fSearch").value.toLowerCase();
+  const runs=DATA.runs.filter(r=>(!st||r.status===st)
+    &&(!tool||r.tool_calls.some(c=>c.tool===tool))
+    &&(!q||(r.scenario+" "+(r.failure_reason||"")+" "+r.tool_calls.map(c=>c.tool).join(" ")).toLowerCase().includes(q)));
+  $("count").textContent=runs.length+" of "+DATA.runs.length+" runs";
+  $("rows").innerHTML=runs.map(r=>`
+   <tr class="run" onclick="document.getElementById('d-${r.id}').classList.toggle('open')">
+    <td>${r.id}<br><small>${esc(r.timestamp.slice(11,19))} UTC</small></td>
+    <td><b>${esc(r.scenario)}</b>${r.failure_reason?`<div class="err">${esc(r.failure_reason)}</div>`:""}</td>
+    <td>${r.tool_calls.map(c=>`<span class="tool">${esc(c.tool)}</span>`).join("")}</td>
+    <td>${r.total_latency_ms} ms</td>
+    <td>$${r.cost_usd.toFixed(2)}<br><small>est $${r.est_llm_cost_usd}</small></td>
+    <td><span class="pill ${r.status}">${r.status}</span></td></tr>
+   <tr class="detail" id="d-${r.id}"><td colspan="6">${r.tool_calls.map(c=>`
+     <div><span class="tool">${esc(c.tool)}</span> <span class="pill ${c.status}">${c.status}</span>
+     ${c.latency_ms} ms · args <code>${esc(JSON.stringify(c.args))}</code></div>
+     <pre>${esc(c.result_preview||c.error||"")}</pre>`).join("")}</td></tr>`).join("")
+   ||'<tr><td colspan="6">No runs match these filters.</td></tr>';
+}
+</script></body></html>

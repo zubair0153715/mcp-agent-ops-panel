@@ -1,0 +1,1436 @@
+{
+ "meta": {
+  "generated_at": "2026-12-18T10:18:23+00:00",
+  "server": "MCP Python SDK (FastMCP), stdio JSON-RPC",
+  "data": "Synthetic / educational only. No real patient, clinic, or lead data.",
+  "cost_note": "Tools run locally: measured tool cost $0. est_llm_cost assumes 900 input + 250 output tokens/run at $0.15/$0.60 per 1M tokens (small-model class). Estimate only, not a bill.",
+  "summary": {
+   "runs": 60,
+   "tool_calls": 68,
+   "failed_runs": 12,
+   "failure_rate_pct": 20.0,
+   "avg_tool_latency_ms": 1.68,
+   "max_tool_latency_ms": 6.13,
+   "avg_run_latency_ms": 1.9,
+   "total_cost_usd": 0.0,
+   "est_llm_cost_total_usd": 0.0171
+  }
+ },
+ "runs": [
+  {
+   "id": "run-001",
+   "scenario": "Patient asks about metformin",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "metformin"
+     },
+     "latency_ms": 2.23,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Type 2 diabetes, first-line in most guidelines\",   \"dose_note\": \"Often started low and increased slowly with food; exact dose is prescriber-set.\",   \"drug_class\": \"Biguanide (antidiabetic)\",   \"generic"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 2.23
+  },
+  {
+   "id": "run-002",
+   "scenario": "Patient asks about dapagliflozin",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "dapagliflozin"
+     },
+     "latency_ms": 1.78,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Type 2 diabetes; also heart failure and chronic kidney disease indications\",   \"dose_note\": \"Once daily in the morning in most labels; prescriber-set.\",   \"drug_class\": \"SGLT2 inhibitor\",   \"generic\": "
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.78
+  },
+  {
+   "id": "run-003",
+   "scenario": "Patient asks about amlodipine",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "amlodipine"
+     },
+     "latency_ms": 1.66,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Hypertension and angina\",   \"dose_note\": \"Once daily; effect builds over days.\",   \"drug_class\": \"Calcium channel blocker\",   \"generic\": \"Amlodipine\",   \"name\": \"amlodipine\",   \"warnings\": [     \"Ankle"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.66
+  },
+  {
+   "id": "run-004",
+   "scenario": "Patient asks about atorvastatin",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "atorvastatin"
+     },
+     "latency_ms": 1.71,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"High cholesterol; cardiovascular risk reduction\",   \"dose_note\": \"Once daily, any time of day.\",   \"drug_class\": \"Statin\",   \"generic\": \"Atorvastatin\",   \"name\": \"atorvastatin\",   \"warnings\": [     \"Mu"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.71
+  },
+  {
+   "id": "run-005",
+   "scenario": "Patient asks about omeprazole",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "omeprazole"
+     },
+     "latency_ms": 1.6,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Acid reflux, peptic ulcer\",   \"dose_note\": \"Usually before breakfast; short courses for most uses.\",   \"drug_class\": \"Proton pump inhibitor\",   \"generic\": \"Omeprazole\",   \"name\": \"omeprazole\",   \"warni"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.6
+  },
+  {
+   "id": "run-006",
+   "scenario": "Patient asks about amoxicillin",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "amoxicillin"
+     },
+     "latency_ms": 1.94,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Bacterial infections (ear, throat, chest, dental)\",   \"dose_note\": \"Dose and duration depend on infection; complete the prescribed course.\",   \"drug_class\": \"Penicillin antibiotic\",   \"generic\": \"Amoxi"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.94
+  },
+  {
+   "id": "run-007",
+   "scenario": "Patient asks about paracetamol",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "paracetamol"
+     },
+     "latency_ms": 1.78,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Pain and fever\",   \"dose_note\": \"Adult max is commonly 4 g/day from all sources; lower in liver disease / low body weight.\",   \"drug_class\": \"Analgesic / antipyretic\",   \"generic\": \"Paracetamol (acetam"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.78
+  },
+  {
+   "id": "run-008",
+   "scenario": "Patient asks about ibuprofen",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "ibuprofen"
+     },
+     "latency_ms": 2.05,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Pain, fever, inflammation\",   \"dose_note\": \"Lowest effective dose, shortest time, with food.\",   \"drug_class\": \"NSAID\",   \"generic\": \"Ibuprofen\",   \"name\": \"ibuprofen\",   \"warnings\": [     \"Stomach ulc"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 2.05
+  },
+  {
+   "id": "run-009",
+   "scenario": "Patient asks about cetirizine",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "cetirizine"
+     },
+     "latency_ms": 1.65,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Allergic rhinitis, urticaria\",   \"dose_note\": \"Once daily in most labels.\",   \"drug_class\": \"Antihistamine (2nd generation)\",   \"generic\": \"Cetirizine\",   \"name\": \"cetirizine\",   \"warnings\": [     \"Mil"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.65
+  },
+  {
+   "id": "run-010",
+   "scenario": "Patient asks about salbutamol",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "salbutamol"
+     },
+     "latency_ms": 1.55,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Asthma symptom relief\",   \"dose_note\": \"Reliever inhaler; needing it often means asthma control should be reviewed.\",   \"drug_class\": \"Short-acting beta-2 agonist inhaler\",   \"generic\": \"Salbutamol (al"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.55
+  },
+  {
+   "id": "run-011",
+   "scenario": "Patient asks about insulin glargine",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "insulin glargine"
+     },
+     "latency_ms": 1.7,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Diabetes (type 1 and type 2)\",   \"dose_note\": \"Usually once daily at the same time; dose is individually titrated.\",   \"drug_class\": \"Long-acting insulin\",   \"generic\": \"Insulin glargine\",   \"name\": \"i"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.7
+  },
+  {
+   "id": "run-012",
+   "scenario": "Patient asks about losartan",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "losartan"
+     },
+     "latency_ms": 2.48,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Hypertension; diabetic kidney protection\",   \"dose_note\": \"Once daily in most labels.\",   \"drug_class\": \"Angiotensin receptor blocker (ARB)\",   \"generic\": \"Losartan\",   \"name\": \"losartan\",   \"warnings\""
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 2.48
+  },
+  {
+   "id": "run-013",
+   "scenario": "Check dental slots on 2026-12-21",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-21",
+      "service": "dental"
+     },
+     "latency_ms": 6.13,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-21\",   \"service\": \"dental\",   \"open\": true,   \"slot_minutes\": 45,   \"total_slots\": 16,   \"free_count\": 11,   \"free_slots\": [     \"09:00\",     \"09:30\",     \"10:30\",     \"11:00\",     \"11:30\",     \"12:3"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 6.13
+  },
+  {
+   "id": "run-014",
+   "scenario": "Check derma slots on 2026-12-22",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-22",
+      "service": "derma"
+     },
+     "latency_ms": 3.84,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-22\",   \"service\": \"derma\",   \"open\": true,   \"slot_minutes\": 30,   \"total_slots\": 16,   \"free_count\": 13,   \"free_slots\": [     \"09:00\",     \"10:00\",     \"11:00\",     \"11:30\",     \"12:00\",     \"12:30"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 3.84
+  },
+  {
+   "id": "run-015",
+   "scenario": "Check physio slots on 2026-12-23",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-23",
+      "service": "physio"
+     },
+     "latency_ms": 2.4,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-23\",   \"service\": \"physio\",   \"open\": true,   \"slot_minutes\": 60,   \"total_slots\": 16,   \"free_count\": 12,   \"free_slots\": [     \"09:00\",     \"09:30\",     \"11:00\",     \"11:30\",     \"12:00\",     \"13:0"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 2.4
+  },
+  {
+   "id": "run-016",
+   "scenario": "Check general slots on 2026-12-24",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-24",
+      "service": "general"
+     },
+     "latency_ms": 2.04,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-24\",   \"service\": \"general\",   \"open\": true,   \"slot_minutes\": 20,   \"total_slots\": 16,   \"free_count\": 9,   \"free_slots\": [     \"09:00\",     \"09:30\",     \"10:00\",     \"11:00\",     \"11:30\",     \"13:0"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 2.04
+  },
+  {
+   "id": "run-017",
+   "scenario": "Check dental slots on 2026-12-28",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-28",
+      "service": "dental"
+     },
+     "latency_ms": 2.05,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-28\",   \"service\": \"dental\",   \"open\": true,   \"slot_minutes\": 45,   \"total_slots\": 16,   \"free_count\": 10,   \"free_slots\": [     \"09:30\",     \"10:00\",     \"10:30\",     \"11:00\",     \"11:30\",     \"13:3"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 2.05
+  },
+  {
+   "id": "run-018",
+   "scenario": "Check derma slots on 2026-12-29",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-29",
+      "service": "derma"
+     },
+     "latency_ms": 1.78,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-29\",   \"service\": \"derma\",   \"open\": true,   \"slot_minutes\": 30,   \"total_slots\": 16,   \"free_count\": 14,   \"free_slots\": [     \"09:00\",     \"10:00\",     \"10:30\",     \"11:00\",     \"11:30\",     \"12:00"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.78
+  },
+  {
+   "id": "run-019",
+   "scenario": "Check physio slots on 2026-12-30",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-30",
+      "service": "physio"
+     },
+     "latency_ms": 1.99,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-30\",   \"service\": \"physio\",   \"open\": true,   \"slot_minutes\": 60,   \"total_slots\": 16,   \"free_count\": 5,   \"free_slots\": [     \"10:00\",     \"11:00\",     \"12:00\",     \"14:00\",     \"14:30\"   ],   \"not"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.99
+  },
+  {
+   "id": "run-020",
+   "scenario": "Check general slots on 2026-12-31",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-31",
+      "service": "general"
+     },
+     "latency_ms": 2.19,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-31\",   \"service\": \"general\",   \"open\": true,   \"slot_minutes\": 20,   \"total_slots\": 16,   \"free_count\": 9,   \"free_slots\": [     \"09:00\",     \"09:30\",     \"10:00\",     \"10:30\",     \"11:30\",     \"12:0"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 2.19
+  },
+  {
+   "id": "run-021",
+   "scenario": "Check dental slots on 2027-01-04",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2027-01-04",
+      "service": "dental"
+     },
+     "latency_ms": 1.33,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2027-01-04\",   \"service\": \"dental\",   \"open\": true,   \"slot_minutes\": 45,   \"total_slots\": 16,   \"free_count\": 14,   \"free_slots\": [     \"09:00\",     \"09:30\",     \"10:00\",     \"10:30\",     \"11:00\",     \"11:3"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.33
+  },
+  {
+   "id": "run-022",
+   "scenario": "Check general slots on 2026-12-20",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-20",
+      "service": "general"
+     },
+     "latency_ms": 1.26,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-20\",   \"service\": \"general\",   \"open\": false,   \"note\": \"Clinic closed on Sundays (synthetic calendar)\",   \"free_slots\": [] }"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.26
+  },
+  {
+   "id": "run-023",
+   "scenario": "Search SOPs: appointment reminder no-show",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "appointment reminder no-show",
+      "limit": 3
+     },
+     "latency_ms": 1.5,
+     "status": "success",
+     "result_preview": "{   \"query\": \"appointment reminder no-show\",   \"results\": [     {       \"doc_id\": \"SOP-01\",       \"title\": \"Appointment booking and reminders\",       \"score\": 5,       \"snippet\": \"Every booking gets a confirmation messag"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.5
+  },
+  {
+   "id": "run-024",
+   "scenario": "Search SOPs: insulin fridge storage temperature",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "insulin fridge storage temperature",
+      "limit": 3
+     },
+     "latency_ms": 1.18,
+     "status": "success",
+     "result_preview": "{   \"query\": \"insulin fridge storage temperature\",   \"results\": [     {       \"doc_id\": \"SOP-04\",       \"title\": \"Medicine storage in the dispensary\",       \"score\": 4,       \"snippet\": \"Insulin is stored in the fridge b"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.18
+  },
+  {
+   "id": "run-025",
+   "scenario": "Search SOPs: lead score budget urgency whatsapp",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "lead score budget urgency whatsapp",
+      "limit": 3
+     },
+     "latency_ms": 1.39,
+     "status": "success",
+     "result_preview": "{   \"query\": \"lead score budget urgency whatsapp\",   \"results\": [     {       \"doc_id\": \"SOP-03\",       \"title\": \"Lead follow-up for new enquiries\",       \"score\": 8,       \"snippet\": \"A new enquiry should get a first re"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.39
+  },
+  {
+   "id": "run-026",
+   "scenario": "Search SOPs: denied claim appeal documents",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "denied claim appeal documents",
+      "limit": 3
+     },
+     "latency_ms": 1.26,
+     "status": "success",
+     "result_preview": "{   \"query\": \"denied claim appeal documents\",   \"results\": [     {       \"doc_id\": \"SOP-06\",       \"title\": \"Denied claim first pass\",       \"score\": 10,       \"snippet\": \"Denied claims are grouped by denial reason: codi"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.26
+  },
+  {
+   "id": "run-027",
+   "scenario": "Search SOPs: agent run log latency failure",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "agent run log latency failure",
+      "limit": 3
+     },
+     "latency_ms": 1.23,
+     "status": "success",
+     "result_preview": "{   \"query\": \"agent run log latency failure\",   \"results\": [     {       \"doc_id\": \"SOP-07\",       \"title\": \"Agent run logging and failure review\",       \"score\": 11,       \"snippet\": \"Every agent run is logged with time"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.23
+  },
+  {
+   "id": "run-028",
+   "scenario": "Search SOPs: emergency chest pain after hours",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "emergency chest pain after hours",
+      "limit": 3
+     },
+     "latency_ms": 1.18,
+     "status": "success",
+     "result_preview": "{   \"query\": \"emergency chest pain after hours\",   \"results\": [     {       \"doc_id\": \"SOP-02\",       \"title\": \"After-hours patient messages\",       \"score\": 9,       \"snippet\": \"Messages after clinic hours get an automa"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.18
+  },
+  {
+   "id": "run-029",
+   "scenario": "Search SOPs: human approves draft reply ticket",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "human approves draft reply ticket",
+      "limit": 3
+     },
+     "latency_ms": 1.2,
+     "status": "success",
+     "result_preview": "{   \"query\": \"human approves draft reply ticket\",   \"results\": [     {       \"doc_id\": \"SOP-05\",       \"title\": \"Support ticket triage\",       \"score\": 10,       \"snippet\": \"Tickets are classified as billing, technical, "
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.2
+  },
+  {
+   "id": "run-030",
+   "scenario": "Search SOPs: patient data consent privacy",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "patient data consent privacy",
+      "limit": 3
+     },
+     "latency_ms": 1.7,
+     "status": "success",
+     "result_preview": "{   \"query\": \"patient data consent privacy\",   \"results\": [     {       \"doc_id\": \"SOP-08\",       \"title\": \"Data privacy basics for clinic automation\",       \"score\": 9,       \"snippet\": \"Collect the minimum data needed "
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.7
+  },
+  {
+   "id": "run-031",
+   "scenario": "Search SOPs: cold chain vaccine expiry",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "cold chain vaccine expiry",
+      "limit": 3
+     },
+     "latency_ms": 1.41,
+     "status": "success",
+     "result_preview": "{   \"query\": \"cold chain vaccine expiry\",   \"results\": [     {       \"doc_id\": \"SOP-04\",       \"title\": \"Medicine storage in the dispensary\",       \"score\": 4,       \"snippet\": \"...n the fridge between 2 and 8 degrees an"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.41
+  },
+  {
+   "id": "run-032",
+   "scenario": "Search SOPs: double booking slot doctor",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "double booking slot doctor",
+      "limit": 3
+     },
+     "latency_ms": 1.61,
+     "status": "success",
+     "result_preview": "{   \"query\": \"double booking slot doctor\",   \"results\": [     {       \"doc_id\": \"SOP-01\",       \"title\": \"Appointment booking and reminders\",       \"score\": 6,       \"snippet\": \"Every booking gets a confirmation message "
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.61
+  },
+  {
+   "id": "run-033",
+   "scenario": "Score whatsapp lead, budget $900",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "whatsapp",
+      "budget_usd": 900,
+      "urgency": "today",
+      "has_whatsapp": true,
+      "clinic_size": 3
+     },
+     "latency_ms": 1.34,
+     "status": "success",
+     "result_preview": "{   \"score\": 95,   \"tier\": \"hot\",   \"reasons\": [     \"budget $900 -> +35\",     \"urgency today -> +30\",     \"WhatsApp number shared -> +15\",     \"source whatsapp -> +10\",     \"clinic size 3 -> +5\"   ],   \"next_action\": \"H"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.34
+  },
+  {
+   "id": "run-034",
+   "scenario": "Score website_form lead, budget $500",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "website_form",
+      "budget_usd": 500,
+      "urgency": "this_week",
+      "has_whatsapp": true,
+      "clinic_size": 1
+     },
+     "latency_ms": 1.54,
+     "status": "success",
+     "result_preview": "{   \"score\": 72,   \"tier\": \"hot\",   \"reasons\": [     \"budget $500 -> +25\",     \"urgency this_week -> +22\",     \"WhatsApp number shared -> +15\",     \"source website_form -> +8\",     \"clinic size 1 -> +2\"   ],   \"next_acti"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.54
+  },
+  {
+   "id": "run-035",
+   "scenario": "Score instagram lead, budget $100",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "instagram",
+      "budget_usd": 100,
+      "urgency": "just_looking",
+      "has_whatsapp": false,
+      "clinic_size": 1
+     },
+     "latency_ms": 1.69,
+     "status": "success",
+     "result_preview": "{   \"score\": 13,   \"tier\": \"cold\",   \"reasons\": [     \"budget $100 -> +4\",     \"urgency just_looking -> +3\",     \"source instagram -> +4\",     \"clinic size 1 -> +2\"   ],   \"next_action\": \"Weekly nurture sequence, opt-out"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.69
+  },
+  {
+   "id": "run-036",
+   "scenario": "Score referral lead, budget $1200",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "referral",
+      "budget_usd": 1200,
+      "urgency": "today",
+      "has_whatsapp": true,
+      "clinic_size": 6
+     },
+     "latency_ms": 1.23,
+     "status": "success",
+     "result_preview": "{   \"score\": 100,   \"tier\": \"hot\",   \"reasons\": [     \"budget $1200 -> +35\",     \"urgency today -> +30\",     \"WhatsApp number shared -> +15\",     \"source referral -> +12\",     \"clinic size 6 -> +8\"   ],   \"next_action\": "
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.23
+  },
+  {
+   "id": "run-037",
+   "scenario": "Score walk_in lead, budget $300",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "walk_in",
+      "budget_usd": 300,
+      "urgency": "this_month",
+      "has_whatsapp": false,
+      "clinic_size": 2
+     },
+     "latency_ms": 1.32,
+     "status": "success",
+     "result_preview": "{   \"score\": 32,   \"tier\": \"cold\",   \"reasons\": [     \"budget $300 -> +12\",     \"urgency this_month -> +12\",     \"source walk_in -> +6\",     \"clinic size 2 -> +2\"   ],   \"next_action\": \"Weekly nurture sequence, opt-out a"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.32
+  },
+  {
+   "id": "run-038",
+   "scenario": "Score whatsapp lead, budget $0",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "whatsapp",
+      "budget_usd": 0,
+      "urgency": "this_week",
+      "has_whatsapp": true,
+      "clinic_size": 1
+     },
+     "latency_ms": 1.85,
+     "status": "success",
+     "result_preview": "{   \"score\": 49,   \"tier\": \"warm\",   \"reasons\": [     \"budget $0 -> +0\",     \"urgency this_week -> +22\",     \"WhatsApp number shared -> +15\",     \"source whatsapp -> +10\",     \"clinic size 1 -> +2\"   ],   \"next_action\": "
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.85
+  },
+  {
+   "id": "run-039",
+   "scenario": "Score website_form lead, budget $750",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "website_form",
+      "budget_usd": 750,
+      "urgency": "today",
+      "has_whatsapp": false,
+      "clinic_size": 4
+     },
+     "latency_ms": 1.17,
+     "status": "success",
+     "result_preview": "{   \"score\": 68,   \"tier\": \"warm\",   \"reasons\": [     \"budget $750 -> +25\",     \"urgency today -> +30\",     \"source website_form -> +8\",     \"clinic size 4 -> +5\"   ],   \"next_action\": \"Reply within 24h + booking link\", "
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.17
+  },
+  {
+   "id": "run-040",
+   "scenario": "Score instagram lead, budget $450",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "instagram",
+      "budget_usd": 450,
+      "urgency": "this_month",
+      "has_whatsapp": true,
+      "clinic_size": 2
+     },
+     "latency_ms": 1.3,
+     "status": "success",
+     "result_preview": "{   \"score\": 45,   \"tier\": \"warm\",   \"reasons\": [     \"budget $450 -> +12\",     \"urgency this_month -> +12\",     \"WhatsApp number shared -> +15\",     \"source instagram -> +4\",     \"clinic size 2 -> +2\"   ],   \"next_actio"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.3
+  },
+  {
+   "id": "run-041",
+   "scenario": "Score referral lead, budget $200",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "referral",
+      "budget_usd": 200,
+      "urgency": "just_looking",
+      "has_whatsapp": false,
+      "clinic_size": 1
+     },
+     "latency_ms": 1.48,
+     "status": "success",
+     "result_preview": "{   \"score\": 29,   \"tier\": \"cold\",   \"reasons\": [     \"budget $200 -> +12\",     \"urgency just_looking -> +3\",     \"source referral -> +12\",     \"clinic size 1 -> +2\"   ],   \"next_action\": \"Weekly nurture sequence, opt-ou"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.48
+  },
+  {
+   "id": "run-042",
+   "scenario": "Score whatsapp lead, budget $1500",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "whatsapp",
+      "budget_usd": 1500,
+      "urgency": "this_week",
+      "has_whatsapp": true,
+      "clinic_size": 8
+     },
+     "latency_ms": 1.32,
+     "status": "success",
+     "result_preview": "{   \"score\": 90,   \"tier\": \"hot\",   \"reasons\": [     \"budget $1500 -> +35\",     \"urgency this_week -> +22\",     \"WhatsApp number shared -> +15\",     \"source whatsapp -> +10\",     \"clinic size 8 -> +8\"   ],   \"next_action"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.32
+  },
+  {
+   "id": "run-043",
+   "scenario": "Book dental + check SOP",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-21",
+      "service": "dental"
+     },
+     "latency_ms": 1.58,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-21\",   \"service\": \"dental\",   \"open\": true,   \"slot_minutes\": 45,   \"total_slots\": 16,   \"free_count\": 11,   \"free_slots\": [     \"09:00\",     \"09:30\",     \"10:30\",     \"11:00\",     \"11:30\",     \"12:3"
+    },
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "appointment reminder confirmation"
+     },
+     "latency_ms": 1.35,
+     "status": "success",
+     "result_preview": "{   \"query\": \"appointment reminder confirmation\",   \"results\": [     {       \"doc_id\": \"SOP-01\",       \"title\": \"Appointment booking and reminders\",       \"score\": 5,       \"snippet\": \"Every booking gets a confirmation m"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 2.93
+  },
+  {
+   "id": "run-044",
+   "scenario": "Drug question + storage SOP",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "insulin glargine"
+     },
+     "latency_ms": 1.26,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Diabetes (type 1 and type 2)\",   \"dose_note\": \"Usually once daily at the same time; dose is individually titrated.\",   \"drug_class\": \"Long-acting insulin\",   \"generic\": \"Insulin glargine\",   \"name\": \"i"
+    },
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "insulin fridge storage"
+     },
+     "latency_ms": 1.26,
+     "status": "success",
+     "result_preview": "{   \"query\": \"insulin fridge storage\",   \"results\": [     {       \"doc_id\": \"SOP-04\",       \"title\": \"Medicine storage in the dispensary\",       \"score\": 3,       \"snippet\": \"Insulin is stored in the fridge between 2 and"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 2.52
+  },
+  {
+   "id": "run-045",
+   "scenario": "Hot lead -> slots",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "whatsapp",
+      "budget_usd": 900,
+      "urgency": "today",
+      "has_whatsapp": true,
+      "clinic_size": 3
+     },
+     "latency_ms": 1.37,
+     "status": "success",
+     "result_preview": "{   \"score\": 95,   \"tier\": \"hot\",   \"reasons\": [     \"budget $900 -> +35\",     \"urgency today -> +30\",     \"WhatsApp number shared -> +15\",     \"source whatsapp -> +10\",     \"clinic size 3 -> +5\"   ],   \"next_action\": \"H"
+    },
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-22",
+      "service": "derma"
+     },
+     "latency_ms": 1.3,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-22\",   \"service\": \"derma\",   \"open\": true,   \"slot_minutes\": 30,   \"total_slots\": 16,   \"free_count\": 13,   \"free_slots\": [     \"09:00\",     \"10:00\",     \"11:00\",     \"11:30\",     \"12:00\",     \"12:30"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 2.67
+  },
+  {
+   "id": "run-046",
+   "scenario": "Diabetes drug + privacy SOP",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "dapagliflozin"
+     },
+     "latency_ms": 1.18,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Type 2 diabetes; also heart failure and chronic kidney disease indications\",   \"dose_note\": \"Once daily in the morning in most labels; prescriber-set.\",   \"drug_class\": \"SGLT2 inhibitor\",   \"generic\": "
+    },
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "patient data privacy consent"
+     },
+     "latency_ms": 1.27,
+     "status": "success",
+     "result_preview": "{   \"query\": \"patient data privacy consent\",   \"results\": [     {       \"doc_id\": \"SOP-08\",       \"title\": \"Data privacy basics for clinic automation\",       \"score\": 9,       \"snippet\": \"Collect the minimum data needed "
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 2.45
+  },
+  {
+   "id": "run-047",
+   "scenario": "Full intake: lead + slots + SOP",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "referral",
+      "budget_usd": 1100,
+      "urgency": "today",
+      "has_whatsapp": true,
+      "clinic_size": 5
+     },
+     "latency_ms": 1.32,
+     "status": "success",
+     "result_preview": "{   \"score\": 100,   \"tier\": \"hot\",   \"reasons\": [     \"budget $1100 -> +35\",     \"urgency today -> +30\",     \"WhatsApp number shared -> +15\",     \"source referral -> +12\",     \"clinic size 5 -> +8\"   ],   \"next_action\": "
+    },
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-23",
+      "service": "physio"
+     },
+     "latency_ms": 1.58,
+     "status": "success",
+     "result_preview": "{   \"date\": \"2026-12-23\",   \"service\": \"physio\",   \"open\": true,   \"slot_minutes\": 60,   \"total_slots\": 16,   \"free_count\": 12,   \"free_slots\": [     \"09:00\",     \"09:30\",     \"11:00\",     \"11:30\",     \"12:00\",     \"13:0"
+    },
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "lead follow-up hot human"
+     },
+     "latency_ms": 2.26,
+     "status": "success",
+     "result_preview": "{   \"query\": \"lead follow-up hot human\",   \"results\": [     {       \"doc_id\": \"SOP-03\",       \"title\": \"Lead follow-up for new enquiries\",       \"score\": 7,       \"snippet\": \"A new enquiry should get a first reply within"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 5.16
+  },
+  {
+   "id": "run-048",
+   "scenario": "Pain relief options check",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "paracetamol"
+     },
+     "latency_ms": 2.73,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Pain and fever\",   \"dose_note\": \"Adult max is commonly 4 g/day from all sources; lower in liver disease / low body weight.\",   \"drug_class\": \"Analgesic / antipyretic\",   \"generic\": \"Paracetamol (acetam"
+    },
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "ibuprofen"
+     },
+     "latency_ms": 1.74,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Pain, fever, inflammation\",   \"dose_note\": \"Lowest effective dose, shortest time, with food.\",   \"drug_class\": \"NSAID\",   \"generic\": \"Ibuprofen\",   \"name\": \"ibuprofen\",   \"warnings\": [     \"Stomach ulc"
+    }
+   ],
+   "status": "success",
+   "failure_reason": null,
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 4.47
+  },
+  {
+   "id": "run-049",
+   "scenario": "Drug not in dataset",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "warfarin"
+     },
+     "latency_ms": 1.59,
+     "status": "failed",
+     "error": "drug_info: drug 'warfarin' not in local dataset (12 drugs). Known: amlodipine, amoxicillin, atorvastatin, cetirizine, dapagliflozin, ibuprofen, insulin glargine, losartan, metformin, omeprazole, para"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "drug_info: drug 'warfarin' not in local dataset (12 drugs). Known: amlodipine, amoxicillin, atorvastatin, cetirizine, dapagliflozin, ibuprofen, insulin glargine, losartan, metformin, omeprazole, para",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.59
+  },
+  {
+   "id": "run-050",
+   "scenario": "Misspelled drug name",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "metformn"
+     },
+     "latency_ms": 1.35,
+     "status": "failed",
+     "error": "drug_info: drug 'metformn' not in local dataset (12 drugs). Known: amlodipine, amoxicillin, atorvastatin, cetirizine, dapagliflozin, ibuprofen, insulin glargine, losartan, metformin, omeprazole, para"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "drug_info: drug 'metformn' not in local dataset (12 drugs). Known: amlodipine, amoxicillin, atorvastatin, cetirizine, dapagliflozin, ibuprofen, insulin glargine, losartan, metformin, omeprazole, para",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.35
+  },
+  {
+   "id": "run-051",
+   "scenario": "Empty drug name",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "  "
+     },
+     "latency_ms": 1.31,
+     "status": "failed",
+     "error": "drug_info: drug name is empty"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "drug_info: drug name is empty",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.31
+  },
+  {
+   "id": "run-052",
+   "scenario": "Bad date format",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "21-12-2026",
+      "service": "dental"
+     },
+     "latency_ms": 1.32,
+     "status": "failed",
+     "error": "check_appointment_slots: invalid date '21-12-2026'. Use YYYY-MM-DD, e.g. 2026-12-21"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "check_appointment_slots: invalid date '21-12-2026'. Use YYYY-MM-DD, e.g. 2026-12-21",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.32
+  },
+  {
+   "id": "run-053",
+   "scenario": "Past date booking",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-01",
+      "service": "general"
+     },
+     "latency_ms": 1.43,
+     "status": "failed",
+     "error": "check_appointment_slots: date 2026-12-01 is in the past (demo today is 2026-12-18)"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "check_appointment_slots: date 2026-12-01 is in the past (demo today is 2026-12-18)",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.43
+  },
+  {
+   "id": "run-054",
+   "scenario": "Unknown service",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-21",
+      "service": "cardiology"
+     },
+     "latency_ms": 1.24,
+     "status": "failed",
+     "error": "check_appointment_slots: unknown service 'cardiology'. Use one of: dental, derma, physio, general"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "check_appointment_slots: unknown service 'cardiology'. Use one of: dental, derma, physio, general",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.24
+  },
+  {
+   "id": "run-055",
+   "scenario": "Empty search query",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": ""
+     },
+     "latency_ms": 1.02,
+     "status": "failed",
+     "error": "search_documents: query is empty"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "search_documents: query is empty",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.02
+  },
+  {
+   "id": "run-056",
+   "scenario": "Search limit out of range",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "search_documents",
+     "args": {
+      "query": "appointment",
+      "limit": 50
+     },
+     "latency_ms": 1.84,
+     "status": "failed",
+     "error": "search_documents: limit must be between 1 and 8"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "search_documents: limit must be between 1 and 8",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.84
+  },
+  {
+   "id": "run-057",
+   "scenario": "Negative lead budget",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "whatsapp",
+      "budget_usd": -100,
+      "urgency": "today",
+      "has_whatsapp": true
+     },
+     "latency_ms": 1.34,
+     "status": "failed",
+     "error": "score_lead: budget_usd must be 0 or more"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "score_lead: budget_usd must be 0 or more",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.34
+  },
+  {
+   "id": "run-058",
+   "scenario": "Unknown lead source",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "score_lead",
+     "args": {
+      "source": "tiktok",
+      "budget_usd": 500,
+      "urgency": "today",
+      "has_whatsapp": true
+     },
+     "latency_ms": 1.49,
+     "status": "failed",
+     "error": "score_lead: unknown source 'tiktok'. Use: whatsapp, website_form, instagram, referral, walk_in"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "score_lead: unknown source 'tiktok'. Use: whatsapp, website_form, instagram, referral, walk_in",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.49
+  },
+  {
+   "id": "run-059",
+   "scenario": "Chain breaks on 2nd call",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "drug_info",
+     "args": {
+      "name": "metformin"
+     },
+     "latency_ms": 1.38,
+     "status": "success",
+     "result_preview": "{   \"common_use\": \"Type 2 diabetes, first-line in most guidelines\",   \"dose_note\": \"Often started low and increased slowly with food; exact dose is prescriber-set.\",   \"drug_class\": \"Biguanide (antidiabetic)\",   \"generic"
+    },
+    {
+     "tool": "check_appointment_slots",
+     "args": {
+      "date": "2026-12-21",
+      "service": "surgery"
+     },
+     "latency_ms": 2.31,
+     "status": "failed",
+     "error": "check_appointment_slots: unknown service 'surgery'. Use one of: dental, derma, physio, general"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "check_appointment_slots: unknown service 'surgery'. Use one of: dental, derma, physio, general",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 3.69
+  },
+  {
+   "id": "run-060",
+   "scenario": "Unknown tool name",
+   "timestamp": "2026-12-18T10:18:23+00:00",
+   "tool_calls": [
+    {
+     "tool": "send_whatsapp_message",
+     "args": {
+      "to": "+92-000",
+      "text": "hi"
+     },
+     "latency_ms": 1.41,
+     "status": "failed",
+     "error": "Unknown tool: send_whatsapp_message"
+    }
+   ],
+   "status": "failed",
+   "failure_reason": "Unknown tool: send_whatsapp_message",
+   "cost_usd": 0.0,
+   "est_llm_cost_usd": 0.000285,
+   "total_latency_ms": 1.41
+  }
+ ]
+}
